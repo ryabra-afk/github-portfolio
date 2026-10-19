@@ -1,99 +1,411 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Ryan Braid - Portfolio</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Ryan Braid's software development portfolio featuring web development, cybersecurity and game development projects." />
+  <meta name="theme-color" content="#0d1118" />
+  <title>Ryan Braid | Software Development Portfolio</title>
 
-  <!-- all embedded CSS using classes - in style tag -->
-  <style> 
+  <style>
     :root {
-      --bg: #0f1115;
-      --fg: #e6e6e6;
-      --muted: #9aa0a6;
-      --accent: #4f7cff;
-      --card: #161922;
+      color-scheme: dark;
+      --bg: #0d1118;
+      --surface: #171e2b;
+      --surface-hover: #1c2635;
+      --fg: #f4f7fc;
+      --muted: #b0bacb;
+      --soft: #8895aa;
+      --accent: #80a8ff;
+      --accent-bg: #1d2e50;
+      --border: #2c374a;
+      --radius: 14px;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      margin: 0;
       background: var(--bg);
       color: var(--fg);
-      line-height: 1.6;
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 4rem 1.5rem;
-    }
-
-    header {
-      margin-bottom: 4rem;
-    }
-
-    header h1 {
-      font-size: 2.2rem;
-      font-weight: 600;
-      letter-spacing: -0.5px;
-    }
-
-    header p {
-      margin-top: 0.75rem;
-      color: var(--muted);
-      max-width: 600px;
-    }
-
-    section {
-      margin-bottom: 3.5rem;
-    }
-
-    section h2 {
-      font-size: 1.2rem;
-      margin-bottom: 1.25rem;
-      color: var(--accent);
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .card {
-      background: var(--card);
-      padding: 1.5rem;
-      border-radius: 10px;
-      margin-bottom: 1rem;
-    }
-
-    .card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.4rem;
-      font-weight: 500;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    footer {
-      margin-top: 5rem;
-      color: var(--muted);
-      font-size: 0.9rem;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
     a {
       color: var(--accent);
-      text-decoration: none;
+      text-underline-offset: 3px;
     }
 
     a:hover {
+      color: #bbd0ff;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #bfd0ff;
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+
+    .container {
+      width: min(100% - 48px, 980px);
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .site-name {
+      color: var(--fg);
+      text-decoration: none;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      text-decoration: none;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--fg);
+    }
+
+    /* Introduction */
+
+    header.hero {
+      padding: 76px 0 58px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-size: 0.79rem;
+      font-weight: 750;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.7rem, 7vw, 4.25rem);
+      font-weight: 780;
+      line-height: 1.08;
+      letter-spacing: -0.055em;
+    }
+
+    .hero .subtitle {
+      margin: 15px 0 18px;
+      color: #dce6f7;
+      font-size: clamp(1.13rem, 3vw, 1.38rem);
+      font-weight: 600;
+    }
+
+    .hero .intro {
+      max-width: 760px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin-top: 26px;
+    }
+
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 10px 17px;
+      border: 1px solid #537ac1;
+      border-radius: 9px;
+      background: var(--accent-bg);
+      color: #dce8ff;
+      font-size: 0.94rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .action-link:hover {
+      background: #294572;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .action-link.secondary {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--fg);
+    }
+
+    .action-link.secondary:hover {
+      background: var(--surface);
+    }
+
+    /* Sections */
+
+    main {
+      padding-bottom: 44px;
+    }
+
+    section {
+      margin-bottom: 58px;
+      scroll-margin-top: 18px;
+    }
+
+    .section-heading {
+      margin-bottom: 20px;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 4px;
+      font-size: 1.5rem;
+      font-weight: 740;
+      letter-spacing: -0.025em;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Technical Skills */
+
+    .skills-panel {
+      padding: 24px 26px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 16px;
+      padding: 11px 0;
+    }
+
+    .skill-row + .skill-row {
+      border-top: 1px solid var(--border);
+    }
+
+    .skill-label {
+      color: #e9eff9;
+      font-weight: 650;
+    }
+
+    .skill-values {
+      color: var(--muted);
+    }
+
+    /* Projects */
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      transition: border-color 160ms ease, background 160ms ease;
+    }
+
+    .project-card:hover {
+      background: var(--surface-hover);
+      border-color: #435573;
+    }
+
+    .project-card.featured {
+      grid-column: 1 / -1;
+      background: #192335;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .project-card h3 {
+      margin: 0;
+      font-size: 1.16rem;
+      line-height: 1.35;
+      font-weight: 700;
+      letter-spacing: -0.014em;
+    }
+
+    .project-card p {
+      margin: 0 0 15px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Technology Tags */
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 17px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border: 1px solid #39485f;
+      border-radius: 6px;
+      color: #cad8ed;
+      background: #243148;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status {
+      display: inline-block;
+      flex: none;
+      padding: 4px 9px;
+      border: 1px solid #4c5b78;
+      border-radius: 999px;
+      color: #c9d8f5;
+      background: #273650;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+
+    .project-footer {
+      margin-top: auto;
+      padding-top: 3px;
+    }
+
+    .project-footer a {
+      font-size: 0.92rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .project-footer a:hover {
       text-decoration: underline;
+    }
+
+    .private-note {
+      color: var(--soft) !important;
+      font-size: 0.88rem !important;
+      margin: 0 !important;
+    }
+
+    /* Footer */
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding: 22px 0 35px;
+      color: var(--soft);
+      font-size: 0.85rem;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    footer a {
+      color: var(--muted);
+    }
+
+    /* Mobile Responsiveness */
+
+    @media (max-width: 690px) {
+      .container {
+        width: min(100% - 34px, 980px);
+      }
+
+      .site-nav {
+        padding: 17px 0;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 14px;
+        justify-content: flex-end;
+      }
+
+      header.hero {
+        padding: 50px 0 45px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card.featured {
+        grid-column: auto;
+      }
+
+      .skill-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .skills-panel,
+      .project-card {
+        padding: 20px;
+      }
+
+      section {
+        margin-bottom: 46px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .project-card {
+        transition: none;
+      }
     }
   </style>
 </head>
@@ -101,75 +413,226 @@
 <body>
   <div class="container">
 
-    <header>
+    <!-- Navigation -->
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-name" href="#top">Ryan Braid</a>
+
+      <div class="nav-links">
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+      </div>
+    </nav>
+
+    <!-- Introduction -->
+
+    <header class="hero" id="top">
+      <p class="eyebrow">Software Development Portfolio</p>
+
       <h1>Ryan Braid</h1>
-      <p>
-        A-level student developer building practical software projects across a range of technologies. My technology stack includes React.js, JavaScript, HTML, CSS, Python, Node.js, Git & GitHub, REST APIs, and p5.js. This portfolio demonstrates experience in front-end development, API integration, data handling, problem-solving, and software development.
+
+      <p class="subtitle">
+        A-level Computer Science student &amp; independent developer
       </p>
+
+      <p class="intro">
+        Predicted A*A*A* at A-level, with a strong interest in
+        understanding how software works and applying technology to
+        real problems. I build projects across web development,
+        cybersecurity and game development, exploring algorithms,
+        API integration, data handling and debugging to make
+        systems more efficient and reliable.
+      </p>
+
+      <div class="hero-actions">
+        <a class="action-link" href="#projects">
+          Explore my projects ↓
+        </a>
+
+      </div>
     </header>
 
-    <section>
-      <h2>Projects</h2>
+    <main>
 
-        <div class="card">
-          <h3>Revision Web Application</h3>
-          <p>JavaScript-based revision scheduler with a dynamic calendar timetable, localStorage persistence, automated scheduling and rescheduling, session ratings, and overlap validation. Built to develop skills in DOM manipulation, date-driven algorithms, CRUD functionality, JSON data handling, and modular JavaScript design.</p>
+      <!-- Technical Skills -->
+
+      <section id="skills" aria-labelledby="skills-heading">
+        <div class="section-heading">
+          <h2 id="skills-heading">Technical skills</h2>
+          <p>Languages, frameworks and tools I've worked with.</p>
+        </div>
+
+        <div class="skills-panel">
+
+          <div class="skill-row">
+            <span class="skill-label">Programming languages</span>
+            <span class="skill-values">
+              JavaScript, Java, C#, Python, SQL
+            </span>
+          </div>
+
+          <div class="skill-row">
+            <span class="skill-label">Web technologies</span>
+            <span class="skill-values">
+              HTML, CSS, React.js, JSX, Node.js, Vite,
+              REST APIs, JSON, localStorage
+            </span>
+          </div>
+
+          <div class="skill-row">
+            <span class="skill-label">Tools &amp; platforms</span>
+            <span class="skill-values">
+              Git, GitHub, p5.js, VS Code, Microsoft Access,
+              Microsoft AI Foundry
+            </span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Projects -->
+
+      <section id="projects" aria-labelledby="projects-heading">
+        <div class="section-heading">
+          <h2 id="projects-heading">Selected projects</h2>
           <p>
-            <a href="https://github.com/ryabra-afk/github-portfolio/tree/main/projects/revision-scheduler-app">
-              View source code
-            </a>
+            Independent applications and A-level Computer Science coursework.
           </p>
         </div>
 
-        <div class="card">
-          <h3>React.js Weather App</h3>
-          <p>React.js weather dashboard integrating the OpenWeather APIs to display current conditions, a 5-day forecast, live city autocomplete, and dynamic weather icons. Built to develop skills in React state management, asynchronous API requests, and JSON data handling.</p>
-          <p>
-            <a href="https://github.com/ryabra-afk/github-portfolio/tree/main/projects/weather-app">
-              View source code
-            </a>
-          </p>
+        <div class="project-grid">
+
+          <!-- Castlewood Defence -->
+
+          <article class="project-card featured">
+            <div class="project-header">
+              <h3>Castlewood Defence</h3>
+              <span class="status">A-level NEA</span>
+            </div>
+
+            <p>
+              A browser-based tower defence game built with
+              object-oriented programming, pathfinding, procedural
+              generation, collision detection and wave-based gameplay.
+              Developed through iterative testing, MoSCoW prioritisation
+              and extensive technical documentation.
+            </p>
+
+            <div class="project-tags" aria-label="Technologies used">
+              <span class="tag">JavaScript</span>
+              <span class="tag">p5.js</span>
+              <span class="tag">HTML</span>
+              <span class="tag">Pathfinding</span>
+              <span class="tag">OOP</span>
+            </div>
+
+            <div class="project-footer">
+              <p class="private-note">
+                A-level coursework in progress. Source code and
+                documentation are not publicly available during assessment.
+              </p>
+            </div>
+          </article>
+
+          <!-- Python Log Threat Detector -->
+
+          <article class="project-card">
+            <div class="project-header">
+              <h3>Python Log Threat Detector</h3>
+            </div>
+
+            <p>
+              A cybersecurity tool that analyses authentication logs
+              using time windows, failed-login thresholds, IP analysis
+              and username tracking. It detects suspicious activity
+              and generates security alerts and reports.
+            </p>
+
+            <div class="project-tags" aria-label="Technologies used">
+              <span class="tag">Python</span>
+              <span class="tag">Cybersecurity</span>
+              <span class="tag">Log analysis</span>
+            </div>
+
+            <div class="project-footer">
+              <a href="https://github.com/ryabra-afk/github-portfolio/tree/main/projects/log-threat-detector"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                View source code ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- React Weather App -->
+
+          <article class="project-card">
+            <div class="project-header">
+              <h3>React Weather App</h3>
+            </div>
+
+            <p>
+              A React dashboard using OpenWeather APIs to show
+              current conditions, five-day forecasts, city autocomplete
+              and dynamic weather icons. Built with state hooks,
+              asynchronous requests and JSON processing.
+            </p>
+
+            <div class="project-tags" aria-label="Technologies used">
+              <span class="tag">React.js</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">REST APIs</span>
+              <span class="tag">CSS</span>
+            </div>
+
+            <div class="project-footer">
+              <a href="https://github.com/ryabra-afk/github-portfolio/tree/main/projects/weather-app"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                View source code ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- Revision Web Application -->
+
+          <article class="project-card">
+            <div class="project-header">
+              <h3>Revision Web Application</h3>
+            </div>
+
+            <p>
+              A revision scheduler featuring an interactive calendar,
+              persistent localStorage data, CRUD operations, automated
+              rescheduling, session ratings and clash validation
+              using JavaScript and DOM manipulation.
+            </p>
+
+            <div class="project-tags" aria-label="Technologies used">
+              <span class="tag">JavaScript</span>
+              <span class="tag">HTML/CSS</span>
+              <span class="tag">localStorage</span>
+              <span class="tag">DOM</span>
+            </div>
+
+            <div class="project-footer">
+              <a href="https://github.com/ryabra-afk/github-portfolio/tree/main/projects/revision-scheduler-app"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                View source code ↗
+              </a>
+            </div>
+          </article>
+
         </div>
+      </section>
 
-        <div class="card">
-          <h3>Python Log Threat Detector</h3>
-          <p>Python-based cybersecurity tool that parses authentication logs and identifies suspicious activity using failed-login thresholds, time windows, IP analysis, and username tracking. Detects potential brute-force attacks, blacklisted IPs, suspicious successful logins, and multiple usernames used from the same IP.</p>
-          <p>
-            <a href="https://github.com/ryabra-afk/github-portfolio/tree/main/projects/log-threat-detector">
-              View source code
-            </a>
-          </p>
-        </div>
+    </main>
 
-        <div class="card">
-          <h3>Text Adventure Game</h3>
-          <p>
-            Text-based adventure developed for A-Level Computer Science,
-            focusing on control flow, and state management.
-          </p>
-          <p>
-            <a href="https://github.com/ryabra-afk/github-portfolio/tree/main/projects/text-adventure"
-              target="_blank">
-              View source code
-            </a>
-          </p>
-        </div>
-    </section>
-
-
-    <section>
-      <h2>Skills</h2>
-
-      <div class="card">
-        <p>
-          HTML · CSS · JavaScript · Python · Node.js · React.js · p5.js · Git · REST APIs · JSON · LocalStorage · DOM Manipulation, Microsoft Foundry
-        </p>
-      </div>
-    </section>
-
+    <!-- Footer -->
 
     <footer>
       <p>© 2026 Ryan Braid</p>
+
     </footer>
 
   </div>
